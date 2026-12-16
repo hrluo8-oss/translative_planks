@@ -1,0 +1,147 @@
+version: "v0.4"
+
+project:
+  name: "Random directions and the translative plank conjecture"
+  description: >-
+    Fix d ≥ 3 and choose the unit normals of n planks independently and
+    uniformly on the sphere. We prove that for some c > 0 depending only on d
+    and all sufficiently large n, planks of width c log(n)/n fail to cover
+    the closed unit ball with probability at least 1 − 1/n². This holds
+    even when the translations are chosen after all the directions are known.
+
+    The Lean theorem expresses this probability as a ratio of volumes.
+    We sample independent uniform points in the spherical shell with
+    radii 1/2 and 1 and use their directions. The proof counts entire
+    grid cells on which every choice of translations misses a point.
+  authors: ["Haoran Luo"]
+  responsible_maintainers: ["Haoran Luo"]
+  license: "MIT"
+
+classification:
+  arxiv: ["math.MG", "math.CO"]
+  msc2020: ["52C17"]
+
+sources:
+  - title: "High-probability non-covering consequence of Theorem 3 of the project manuscript"
+    type: paper
+    id: "Planks_v3_12pages.tex, SHA-256 6a5e6f1a1ae8f5f8f550f54ea826efb09fdecdd4dcf26442a09f4a6d9ead2947"
+    location: "Unpublished project manuscript, December 2026, consequence of Theorem 3"
+    relationship: formalizes
+    note: >-
+      The compared result is the high-probability non-covering consequence.
+      The Lean proof is a separate counting argument. The manuscript itself
+      is not included in the repository.
+  - title: "On coverings of convex sets by translates of slabs"
+    authors: ["Helmut Groemer"]
+    type: paper
+    id: "https://doi.org/10.1090/S0002-9939-1981-0609663-7"
+    location: "Proceedings of the American Mathematical Society 82 (1981), 261–266"
+    relationship: background
+    note: "One of two independent sources of the finite covering question for the unit ball."
+  - title: "Controlling function classes and covering Euclidean space"
+    authors: ["Endre Makai, Jr.", "János Pach"]
+    type: paper
+    location: "Studia Scientiarum Mathematicarum Hungarica 18 (1983), 435–459"
+    relationship: background
+    note: >-
+      This paper independently posed the finite covering question for the
+      unit ball and proposed the conjecture for infinite sequences of planks
+      covering Euclidean space.
+  - title: "From Tarski's Plank Problem to Simultaneous Approximation"
+    authors: ["Andrey Kupavskii", "János Pach"]
+    id: "https://doi.org/10.4169/amer.math.monthly.124.6.494"
+    type: paper
+    location: "American Mathematical Monthly 124 (2017), 494–505, Sections 2 and 6"
+    relationship: background
+    note: >-
+      This paper discusses the conjecture and the connection between
+      finite coverings of a ball and infinite coverings of space.
+  - title: "Non-Dissective Coverings by Planks"
+    authors: ["Andrey Kupavskii", "János Pach"]
+    id: "https://doi.org/10.4230/LIPIcs.SoCG.2026.67"
+    type: paper
+    location: "SoCG 2026, LIPIcs 367, article 67, introduction"
+    relationship: background
+    note: >-
+      This source presents the related finite covering problem and
+      studies a variant with a connectivity restriction. Here translations
+      are arbitrary, with no restriction on how the uncovered set evolves.
+
+related_formalizations:
+  - id: "Random-Directions-Palomar-v5.zip, SHA-256 0b268eeb546630405ad16f08774171d3ff0e2a1df4bef896ac4225b7668aeb12"
+    relationship: builds-on
+    note: >-
+      The earlier project compared the infinite-sequence consequence.
+      We reuse its combinatorial and lattice estimates and prove a new
+      bound on the proportion of exceptional ordered samples.
+
+status:
+  scope: >-
+    The compared theorem concerns n closed planks in real dimension d ≥ 3.
+    The full width is 2 floor(log₂ n)/(K n), for a positive integer K
+    depending on d. The event quantifies over all real offsets after sampling.
+    The uncovered point may depend on the offsets. The theorem proves that
+    the sampling domain has positive inner volume and that the successful
+    fraction is at least 1 − 1/n².
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "random_planks_no_translative_cover"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: copilot
+      framework: "OpenAI ChatGPT"
+      tool_setup: >-
+        Discussion of the conjecture, development of the random construction
+        and the proof, analysis of alternative arguments, and preparation of
+        the mathematical manuscript.
+    - method: agent
+      framework: "OpenAI Codex"
+      models: ["GPT-6"]
+      tool_setup: >-
+        Agents wrote and revised Lean proofs, ran local compilation and
+        axiom checks, and prepared the statement and repository metadata.
+  notes: >-
+    Haoran Luo directed the project, proposed proof ideas and simplifications, and
+    selected the mathematical statement. AI assistance was substantial in
+    both mathematical discovery and formalization.
+
+fidelity:
+  divergences: >-
+    The statement uses relative inner volume on a product of annuli.
+    The inner volume is the supremum of the volumes of finite unions
+    of distinct equal grid cubes contained in a set. The README explains
+    the identification with independent uniform spherical directions.
+    This identification with Mathlib's measure-theoretic definitions
+    is not separately formalized. The dyadic width implies a width
+    c_d log(n)/n after a change of constant. The proof uses a sixteenth
+    moment bound and a product of lattice clouds. The full uncovered-volume
+    asymptotics of Theorem 3 and the infinite-sequence conclusion are
+    outside this comparison.
+
+review:
+  status: "self-assessed"
+  notes: >-
+    Internal checks cover the order of quantifiers, full width,
+    the common point missed by all planks, the volume denominator
+    and the axiom dependencies. No independent human review is claimed.
+    Priority and novelty have not been independently established.
+
+alignment:
+  statements:
+    - source: "High-probability non-covering consequence of Theorem 3 of the project manuscript"
+      lean: "random_planks_no_translative_cover"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        A vector y in the annulus supplies a direction. Squaring the
+        projection inequality accounts for its length, so the physical
+        plank width is the same for every sample. The probability space
+        and volume convention are explicit in the compared statement.
